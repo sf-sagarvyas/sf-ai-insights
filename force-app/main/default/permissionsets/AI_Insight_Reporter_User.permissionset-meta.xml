@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>AI Insight Reporter User</label>
+    <hasActivationRequired>false</hasActivationRequired>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>false</allowDelete>
+        <allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><viewAllRecords>false</viewAllRecords>
+        <object>AI_Report__c</object>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>false</allowCreate><allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><viewAllRecords>true</viewAllRecords>
+        <object>AI_Schema_Knowledge__c</object>
+    </objectPermissions>
+    <classAccesses>
+        <apexClass>AiInsightController</apexClass><enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>GenerateReportJob</apexClass><enabled>true</enabled>
+    </classAccesses>
+</PermissionSet>

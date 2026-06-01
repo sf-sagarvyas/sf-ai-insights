@@ -1,0 +1,130 @@
+<template>
+    <lightning-card title={componentTitle} icon-name="utility:einstein">
+        <div class="slds-m-around_medium">
+
+            <!-- Request Form -->
+            <template if:false={submitted}>
+                <div class="slds-form slds-form_stacked">
+                    <div class="slds-form-element slds-m-bottom_small">
+                        <label class="slds-form-element__label">Report Title (optional)</label>
+                        <div class="slds-form-element__control">
+                            <lightning-input
+                                type="text"
+                                value={reportTitle}
+                                placeholder="e.g. Q3 Open Pipeline"
+                                onchange={handleTitleChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-bottom_small">
+                        <label class="slds-form-element__label slds-required">What would you like to know?</label>
+                        <div class="slds-form-element__control">
+                            <lightning-textarea
+                                value={requestText}
+                                placeholder="e.g. Show me my team's open pipeline this quarter"
+                                rows="4"
+                                onchange={handleRequestChange}>
+                            </lightning-textarea>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-gutters slds-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox
+                                label="Date Range"
+                                value={dateRange}
+                                options={dateRangeOptions}
+                                onchange={handleDateRangeChange}>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <template if:true={isLoadingOwners}>
+                                <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                            </template>
+                            <template if:false={isLoadingOwners}>
+                                <lightning-combobox
+                                    label="Data Scope"
+                                    value={ownerFilter}
+                                    options={ownerOptions}
+                                    onchange={handleOwnerChange}>
+                                </lightning-combobox>
+                            </template>
+                        </div>
+                    </div>
+
+                    <template if:true={submitError}>
+                        <div class="slds-notify slds-notify_alert slds-theme_error slds-m-bottom_small">
+                            <span>{submitError}</span>
+                        </div>
+                    </template>
+
+                    <lightning-button
+                        label="Generate report"
+                        variant="brand"
+                        icon-name="utility:send"
+                        disabled={submitDisabled}
+                        onclick={handleSubmit}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <!-- Success State -->
+            <template if:true={submitted}>
+                <div class="slds-notify slds-notify_alert slds-theme_success slds-m-bottom_medium">
+                    <lightning-icon icon-name="utility:check" size="small" class="slds-m-right_small"></lightning-icon>
+                    Your report is being generated. You will receive it by email within 5-15 minutes.
+                </div>
+                <lightning-button label="Generate another report" onclick={handleReset}></lightning-button>
+            </template>
+
+            <!-- History Panel -->
+            <div class="slds-m-top_large">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">Recent Reports</h3>
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                </template>
+                <template if:false={isLoading}>
+                    <template if:true={hasReports}>
+                        <ul class="slds-has-dividers_around-space">
+                            <template for:each={reports} for:item="report">
+                                <li key={report.Id} class="slds-item">
+                                    <div class="slds-grid slds-gutters slds-align_absolute-center">
+                                        <div class="slds-col slds-size_8-of-12">
+                                            <p class="slds-text-body_regular slds-truncate" title={report.Report_Title__c}>
+                                                <strong>{report.Report_Title__c}</strong>
+                                            </p>
+                                            <p class="slds-text-body_small slds-text-color_weak">{report.Request_Text__c}</p>
+                                        </div>
+                                        <div class="slds-col slds-size_2-of-12 slds-text-align_center">
+                                            <lightning-badge label={report.Status__c} class={report.statusClass}></lightning-badge>
+                                        </div>
+                                        <div class="slds-col slds-size_2-of-12 slds-text-align_right">
+                                            <button class="slds-button slds-button_icon" title="View SOQL"
+                                                data-report-id={report.Id} onclick={handleViewSOQL}>
+                                                <lightning-icon icon-name="utility:search" size="x-small"></lightning-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <template if:true={report.soqlVisible}>
+                                        <div class="slds-box slds-theme_shade slds-m-top_x-small">
+                                            <pre class="slds-text-body_small" style="white-space: pre-wrap;">{report.soqlText}</pre>
+                                        </div>
+                                    </template>
+                                    <template if:true={report.Error_Detail__c}>
+                                        <p class="slds-text-body_small slds-text-color_error slds-m-top_xx-small">
+                                            {report.Error_Detail__c}
+                                        </p>
+                                    </template>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template if:false={hasReports}>
+                        <p class="slds-text-color_weak slds-text-body_small">No reports yet. Generate your first report above.</p>
+                    </template>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

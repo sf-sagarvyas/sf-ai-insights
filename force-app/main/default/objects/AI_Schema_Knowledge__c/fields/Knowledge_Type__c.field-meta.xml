@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Knowledge_Type__c</fullName><label>Knowledge Type</label><type>Picklist</type>
+    <valueSet><valueSetDefinition>
+        <value><fullName>FieldError</fullName><label>FieldError</label><default>false</default></value>
+        <value><fullName>HealedSOQL</fullName><label>HealedSOQL</label><default>false</default></value>
+        <value><fullName>SuccessPattern</fullName><label>SuccessPattern</label><default>false</default></value>
+        <value><fullName>RelationshipFix</fullName><label>RelationshipFix</label><default>false</default></value>
+        <value><fullName>ObjectDiscovery</fullName><label>ObjectDiscovery</label><default>false</default></value>
+    </valueSetDefinition></valueSet>
+</CustomField>

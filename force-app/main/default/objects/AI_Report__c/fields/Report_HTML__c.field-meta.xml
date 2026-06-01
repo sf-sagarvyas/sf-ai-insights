@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Report_HTML__c</fullName><label>Report HTML</label><type>LongTextArea</type><length>131072</length><visibleLines>3</visibleLines>
+</CustomField>
